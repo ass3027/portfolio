@@ -337,7 +337,7 @@ FireWatcher에서 Kafka와 Avro를 사용한 데이터 흐름과 본인 구현 �
 
 ### 개선안
 
-FireWatcher에서는 여러 영상 분석 서버가 생성한 메타데이터를 Kafka를 거쳐 메인 백엔드 서버로 전달했습니다. 전송 효율을 높이고 서버 간 데이터 형식을 통일하려는 목적으로 Avro를 적용했습니다. 저는 Java와 Python용 Producer와 Consumer 모듈을 구현하고, 사내에서 쉽게 재사용할 수 있도록 JAR와 Python 파일로 배포했습니다.
+FireWatcher에서는 여러 영상 분석 서버가 생성한 메타데이터를 Kafka를 거쳐 메인 백엔드 서버로 전달했습니다. 전송 효율을 높이고 서버 간 데이터 형식을 통일하려는 목적으로 Avro를 적용했습니다. 저는 Java와 Python용 Producer와 Consumer 모듈을 구현하고, 사내에서 쉽게 재사용할 수 있도록 JAR와 Python 파일로 배포했습니다. 스키마 파일은 별도로 배포하고, 모듈이 파라미터로 받은 경로에서 읽도록 구현했습니다.
 
 <a id="q12"></a>
 
