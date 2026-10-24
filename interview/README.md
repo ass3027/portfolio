@@ -70,6 +70,6 @@
 | --- | --- | --- | --- |
 | 알피(ARPI) | [JD와 경험 연결](arpi/jd.md) | [질문](arpi/questions.md) | [내 답변 작성](arpi/answers.md) |
 | 아티피셜소사이어티 | [질문 문서의 공고 정보](artificial-society/questions.md) | [질문](artificial-society/questions.md) | [답변](artificial-society/answers.md) |
-| FDE SW Application 사전 질문 | [PDF 출처와 작성 범위](fde-sw-application/questions.md) | [사전 질문 7개](fde-sw-application/questions.md#질문과-답변-목차) | [답변 예시안](fde-sw-application/answers.md) |
+| FDE SW Application 사전 질문 | - | [사전 질문 7개](fde-sw-application/questions.md) | [답변 예시안](fde-sw-application/answers.md) |
 
 참조 문서는 제출 자료의 내용 확인용이며, 질문과 답변은 기존 문서에서 관리한다. 새 면접 답변에 들어갈 실제 경험, 측정 조건, 본인 기여는 확인된 범위에서 작성한다.
