@@ -1,0 +1,39 @@
+{
+  "library": "1.14.0",
+  "seed": 20261207,
+  "comparison": "compact UTF-8 JSON vs Avro binary plus 10-byte single-object header; no compression; not production data",
+  "results": [
+    {
+      "objects_per_frame": 0,
+      "frames": 1000,
+      "json_bytes_per_frame": 124.89,
+      "avro_raw_bytes_per_frame": 22.936,
+      "avro_single_object_bytes_per_frame": 32.936,
+      "reduction_pct": 73.63
+    },
+    {
+      "objects_per_frame": 1,
+      "frames": 1000,
+      "json_bytes_per_frame": 261.203,
+      "avro_raw_bytes_per_frame": 73.37,
+      "avro_single_object_bytes_per_frame": 83.37,
+      "reduction_pct": 68.08
+    },
+    {
+      "objects_per_frame": 10,
+      "frames": 1000,
+      "json_bytes_per_frame": 1497.365,
+      "avro_raw_bytes_per_frame": 518.116,
+      "avro_single_object_bytes_per_frame": 528.116,
+      "reduction_pct": 64.73
+    },
+    {
+      "objects_per_frame": 50,
+      "frames": 1000,
+      "json_bytes_per_frame": 6991.935,
+      "avro_raw_bytes_per_frame": 2495.091,
+      "avro_single_object_bytes_per_frame": 2505.091,
+      "reduction_pct": 64.17
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "type": "record",
+  "name": "FrameObservation",
+  "fields": [
+    {
+      "name": "camera_id",
+      "type": "string"
+    },
+    {
+      "name": "timestamp_ms",
+      "type": "long"
+    },
+    {
+      "name": "frame_number",
+      "type": "long"
+    },
+    {
+      "name": "image_width",
+      "type": "int"
+    },
+    {
+      "name": "image_height",
+      "type": "int"
+    },
+    {
+      "name": "objects",
+      "type": {
+        "type": "array",
+        "items": {
+          "type": "record",
+          "name": "Detection",
+          "fields": [
+            {
+              "name": "object_id",
+              "type": "long"
+            },
+            {
+              "name": "class_name",
+              "type": "string"
+            },
+            {
+              "name": "confidence",
+              "type": "double"
+            },
+            {
+              "name": "bbox",
+              "type": {
+                "type": "record",
+                "name": "BoundingBox",
+                "fields": [
+                  {
+                    "name": "left",
+                    "type": "double"
+                  },
+                  {
+                    "name": "top",
+                    "type": "double"
+                  },
+                  {
+                    "name": "width",
+                    "type": "double"
+                  },
+                  {
+                    "name": "height",
+                    "type": "double"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
