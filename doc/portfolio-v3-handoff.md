@@ -28,14 +28,15 @@
 | 파일 | 상태 |
 |---|---|
 | [v3 목차](../content/v3/layout.md) | 이력서와 사례 7개 구성 |
-| [이력서](../content/v3/resume.md) | 소개, 회사 경력, 기술, 개인 서비스와 자격증 초안 |
-| [LiDAR](../content/v3/01-lidar.md) | 기존 원고 기반 초안, 후속 사용자 설명 미반영 |
-| [CCTV](../content/v3/02-cctv-recovery.md) | 반복 문의와 하루 업무 부담, 원인 파악 시간 단축 반영 완료 |
+| [이력서](../content/v3/resume.md) | 기본정보, 회사 경력 요약, 자격증 |
+| [HTML 미리보기](../index-v3.html) | 이력서 뒤 경력기술서 배치, 첫 사례 Tag2Now |
+| [LiDAR](../content/v3/02-lidar.md) | 월별 통계 활용 목적 반영, 표시 시간은 기존 수치 유지 |
+| [CCTV](../content/v3/04-cctv-recovery.md) | 반복 문의와 하루 업무 부담, 원인 파악 시간 단축 반영 완료 |
 | [설치 표준화](../content/v3/03-secuwatcher.md) | 설치 시간과 개발자 현장 대응 문제 반영 |
-| [Tag2Now](../content/v3/04-tag2now.md) | 서비스 목적, 전적 복원, 잠금 역할과 운영 전환 반영 |
+| [Tag2Now](../content/v3/01-tag2now.md) | 서비스 목적, 전적 복원, 잠금 역할과 운영 전환 반영 |
 | [Avro](../content/v3/05-avro.md) | 네트워크 대역 제약, 임시 데이터 비교와 스키마 관리 반영 완료 |
 | [Hemp](../content/v3/06-hemp.md) | 정책 변경 위치 통합, 배포 시간은 보조 성과 |
-| [REC](../content/v3/07-rec-purchase.md) | 기존 원고 기반 초안, 후속 사용자 설명 미반영 |
+| [REC](../content/v3/07-rec-purchase.md) | 실제 인증서와 계약정보를 기준으로 한 이관 전 대조 반영 |
 | [작성 근거](portfolio-v3-evidence.md) | 출처, 수치의 범위, 미확인 항목과 점검 결과 |
 | [Avro 비교 자료](experiments/avro-estimate/results.json) | 재현 스크립트, 스키마, 샘플과 결과 보관 |
 

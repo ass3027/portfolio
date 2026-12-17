@@ -4,11 +4,11 @@
 
 ## 작성 범위
 
-- v1 원고: 기존 `content/` 최상위 파일 유지
+- v1 원고: [content/v1/](../content/v1/)
 - v2 원고: `content/v2/` 분리
 - 콘텐츠 원천: Markdown 초안
 - HTML 산출물: [index-v2.html](../index-v2.html)
-- 기존 HTML: `index.html` 유지
+- v1 HTML: [index-v1.html](../index-v1.html), v2 작업 당시 파일명은 `index.html`
 
 ## 출처
 
@@ -16,10 +16,10 @@
 
 | 식별자 | 원천 | 사용 범위 |
 |---|---|---|
-| P1 | [기존 Tag2Now 원고](../content/01-tag2now.md) | 개인 프로젝트 구분, 서비스 링크, 프로토콜 분석, 기존 운영 선택 |
-| P2 | [기존 KTX 원고](../content/02-ktx-ticketing.md) | 실험 수치, 시나리오 구분, NAT 문제, 설계 판단 |
-| P3 | [기존 AI 원고](../content/04-workflow.md) | 사내 리뷰 자동화, 승인 경계, 작업 목록과 Git 이력 |
-| P4 | [기존 소개](../content/layout.md) | 이름, 연락처, 경력과 핵심 기술 |
+| P1 | [기존 Tag2Now 원고](../content/v1/01-tag2now.md) | 개인 프로젝트 구분, 서비스 링크, 프로토콜 분석, 기존 운영 선택 |
+| P2 | [기존 KTX 원고](../content/v1/02-ktx-ticketing.md) | 실험 수치, 시나리오 구분, NAT 문제, 설계 판단 |
+| P3 | [기존 AI 원고](../content/v1/04-workflow.md) | 사내 리뷰 자동화, 승인 경계, 작업 목록과 Git 이력 |
+| P4 | [기존 소개](../content/v1/layout.md) | 이름, 연락처, 경력과 핵심 기술 |
 | P5 | 현재 대화의 Tag2Now 아키텍처 검토 | 사용자 지적과 코드 대조, 주체 기준 화살표, 원본 접근과 큐 역할 보완 |
 | P6 | 서비스 관계도 v4: `output/imagegen/tag2now-service-architecture-v4.png`, 전적 처리도 v4: `output/imagegen/tag2now-record-processing-v4.png` | P5에서 수정한 이미지 산출물 |
 | P7 | KTX L1 시나리오와 결과: `ktx-ticketing-be/load-tests/scenarios/L1_single_seat_race.js`, `ktx-ticketing-be/docs/results/P4_Result.md` | 입장 토큰 사전 발급, k6 1,000 VU, 동일 좌석 경합, 부하 후 DB 검증 |

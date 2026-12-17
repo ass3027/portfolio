@@ -6,21 +6,21 @@
 
 - 승인: 2026-12-07 대화에서 제시한 구성과 신규 파일 작성 범위에 대한 사용자 승인
 - 후속 승인: CCTV 원인 파악 시간과 Avro 임시 데이터 비교 결과, 스키마 관리 문구 반영
-- 원고: `content/v3/`, 소개와 회사 경력 뒤에 실무 및 서비스 운영 사례 배치
+- 원고: `content/v3/`, 이력서 뒤에 Tag2Now를 시작으로 경력기술서 배치
 - 보존: 기존 v1, v2, 공통 이력서 원고와 HTML
 - 제외: v3의 KTX 예매 재현과 독립된 AI 활용 장
-- 후속 단계: 사실 확인과 원고 확정 후 통합 PDF 제작
-- 페이지: H2별 페이지 구분, 최종 분량과 이력서 1~2쪽 여부는 PDF 단계에서 확인
+- 제출 미리보기: [index-v3.html](../index-v3.html), 원고 확정 후 통합 PDF 제작
+- 페이지: A4 세로 기준 이력서 1쪽, 프로젝트별 0.5~1쪽. FireWatcher의 두 사례는 한 쪽에 배치
 
 ## 출처
 
 | v3 원고 | 기준 원고 | 적용 범위 |
 |---|---|---|
-| [소개와 이력서](../content/v3/resume.md) | [소개](../resume/profile.md), [경력](../resume/career.md), [기존 소개](../content/layout.md), [Tag2Now](../resume/projects/tag2now.md) | 본인 소개, 재직 정보, 기술, 자격증과 공개 링크 |
-| [LiDAR](../content/v3/01-lidar.md) | [LiDAR v2](../resume/projects/gimpo-lidar-v2.md) | 기간과 역할, 조회 개선 과정, 화면 표시 시간 |
-| [CCTV](../content/v3/02-cctv-recovery.md) | [FireWatcher v2](../resume/projects/firewatcher-v2.md) | 영상 진단 도구, 오류 수집, FFmpeg 설정과 자동 재시작 |
+| [소개와 이력서](../content/v3/resume.md) | [소개](../resume/profile.md), [경력](../resume/career.md), [기존 소개](../content/v1/layout.md), [Tag2Now](../resume/projects/tag2now.md) | 본인 소개, 재직 정보, 기술, 자격증과 공개 링크 |
+| [LiDAR](../content/v3/02-lidar.md) | [LiDAR v2](../resume/projects/gimpo-lidar-v2.md) | 기간과 역할, 조회 개선 과정, 화면 표시 시간 |
+| [CCTV](../content/v3/04-cctv-recovery.md) | [FireWatcher v2](../resume/projects/firewatcher-v2.md) | 영상 진단 도구, 오류 수집, FFmpeg 설정과 자동 재시작 |
 | [설치 표준화](../content/v3/03-secuwatcher.md) | [Secuwatcher](../resume/projects/secuwatcher.md), [v2](../resume/projects/secuwatcher-v2.md) | 설치 문제, PL 역할, 설치 시간과 담당자 변화 |
-| [Tag2Now](../content/v3/04-tag2now.md) | [Tag2Now v2](../content/v2/01-tag2now.md), [v2 근거](portfolio-v2-evidence.md) | 서비스 목적, 프로토콜 분석, 전적 처리와 잠금, 로컬 검증, AWS 운영 선택 |
+| [Tag2Now](../content/v3/01-tag2now.md) | [Tag2Now v2](../content/v2/01-tag2now.md), [v2 근거](portfolio-v2-evidence.md) | 서비스 목적, 프로토콜 분석, 전적 처리와 잠금, 로컬 검증, AWS 운영 선택 |
 | [Avro](../content/v3/05-avro.md) | [FireWatcher](../resume/projects/firewatcher.md), [v2](../resume/projects/firewatcher-v2.md) | 분석 모듈 분리, 스키마 정의와 Kafka 모듈 구현 |
 | [Hemp](../content/v3/06-hemp.md) | [Hemp v2](../resume/projects/hemp-v2.md) | 정책 변경 위치 통합, 빌드와 배포 시간 |
 | [REC](../content/v3/07-rec-purchase.md) | [REC 구매 시스템](../resume/projects/rec-purchase.md) | EAI 담당 범위, 대조 기준과 불일치 처리 |
