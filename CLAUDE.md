@@ -16,24 +16,24 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 원천(source)과 산출물(output)은 다음과 같다:
 
-- **`content/`**는 **포트폴리오의 기준 원고**다. `layout.md`(개인 소개부 + 프로젝트 목차), 숫자 접두사가 붙은 프로젝트 파일(`01-tag2now.md` 등, 숫자는 프로젝트 순서), 작성 규칙 `rule.md`. `index.html`은 여기서 나온다. [콘텐츠 작업 순서](#콘텐츠-작업-순서-중요) 참고.
-- **`index.html`**은 실제 포트폴리오 사이트다. CSS는 하나의 `<style>` 블록에, JS는 하단의 하나의 `<script>` 블록에 인라인된 단일 파일. 한국어 문서(`<html lang="ko">`)이며 이 저장소의 핵심 결과물이다.
+- **`content/`**는 **포트폴리오의 기준 원고**를 담는다. 버전별 디렉터리 `v1/`, `v2/`, `v3/`에 `layout.md`와 숫자 접두사가 붙은 프로젝트 파일이 있다. 공통 작성 규칙은 `content/rule.md`에 있다. [콘텐츠 작업 순서](#콘텐츠-작업-순서-중요) 참고.
+- **`index-v1.html`**과 **`index-v2.html`**은 각 버전의 포트폴리오 덱이다. 각 덱은 CSS와 JS를 포함한 단일 한국어 HTML 파일이다.
 - **`resume/`**은 이력서 원고와 기업별 조합 양식을 담는다. [이력서 목차](resume/README.md)에서 시작하고 [이력서 작업 지침](AGENTS.md#이력서-작업)을 따른다.
-- **`PORTFOLIO.md`**는 Tag2Now(철권 태그 토너먼트 2 실시간 정보 대시보드)의 상세 사례를 담는다. `content/` 분리 이전의 원본 자료다. **현재 Tag2Now의 콘텐츠 원천은 `content/01-tag2now.md`이며**, `PORTFOLIO.md`는 서사 배경이나 상세 맥락이 필요할 때 참고하는 자료로 남긴다.
+- **`PORTFOLIO.md`**는 Tag2Now(철권 태그 토너먼트 2 실시간 정보 대시보드)의 상세 사례를 담는다. `content/` 분리 이전의 원본 자료다. **v1 Tag2Now의 기준 원고는 `content/v1/01-tag2now.md`이며**, `PORTFOLIO.md`는 서사 배경이나 상세 맥락이 필요할 때 참고하는 자료로 남긴다.
 - **`랠릿프로필-star+문과 자소.pdf`**는 이력서와 자기소개 원본 PDF다.
 
 루트 README, `.cursor` 규칙, Copilot 지침은 없다.
 
 ## 콘텐츠 작업 순서 (중요)
 
-**포트폴리오 내용은 `content/`의 Markdown에서 먼저 검증한다. 사용자가 `index.html` 반영 또는 포트폴리오 덱 갱신을 명시적으로 요청한 경우에만 원고를 기준으로 `index.html`을 수정한다.**
+**포트폴리오 내용은 `content/`에서 해당 버전의 Markdown을 기준으로 먼저 검증한다. 사용자가 HTML 반영 또는 포트폴리오 덱 갱신을 명시적으로 요청한 경우에만 원고를 기준으로 해당 버전의 HTML을 수정한다.**
 
-- **순서를 뒤집지 않는다.** `index.html`을 먼저 고치고 md를 나중에 맞추면 두 곳이 갈라진다. 내용이 바뀌면 항상 md가 먼저다.
-- **단계별로 다루는 것이 다르다.** 문구, 구성, 수치, 무엇을 넣고 뺄지 같은 **내용** 판단은 md 단계에서 끝낸다. `index.html` 단계에서는 마크업, 레이아웃, 스타일만 다루고 내용을 새로 만들지 않는다.
+- **내용 변경은 해당 버전의 Markdown에 먼저 반영한다.**
+- **단계별로 다루는 것이 다르다.** 문구, 구성, 수치, 무엇을 넣고 뺄지 같은 **내용** 판단은 md 단계에서 끝낸다. HTML 단계에서는 마크업, 레이아웃, 스타일만 다루고 내용을 새로 만들지 않는다.
 - **`content/rule.md`가 md 작성 규칙**(H2는 페이지 구분, 표기 금지 문자 등)을 정의한다. md를 고칠 때 함께 지키고, 규칙이 바뀌면 `rule.md`를 먼저 고친다.
 - **`layout.md`는 전체 구성을 정의**하고 프로젝트 파일들을 참조한다. 프로젝트를 추가, 삭제 또는 재정렬할 때는 파일의 숫자 접두사와 `layout.md`의 목차를 함께 맞춘다. 프로젝트가 아닌 장은 숫자 없는 파일로 두고 `layout.md`에서 함께 참조한다.
 
-## `index.html` 작업 가이드
+## `index-v1.html` 작업 가이드
 
 특정한 내부 구조를 가진 손으로 작성한 단일 파일이다. 수정할 때 이 구조를 유지할 것:
 
@@ -46,12 +46,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **하단 `<script>`가 하는 일은 셋뿐**이다. ① `fitDeck()`이 좁은 화면에서 `.deck`에 인라인 `zoom`을 걸어 축소(인쇄 시 CSS가 `zoom: 1`로 무력화) ② `.deck-nav` 버튼과 키보드(`↑`/`↓`, `←`/`→`, PageUp/PageDown)로 페이지 이동 ③ `IntersectionObserver`가 현재 보이는 페이지를 감지해 인디케이터 텍스트를 갱신. **스크롤 스파이나 `.active` 토글이 아니다.**
 - **외부 의존성은 Google Fonts(Noto Sans KR, JetBrains Mono)뿐**이다. highlight.js와 코드 블록 마크업은 **이미 제거됐다.** 코드를 정독시키지 않는다는 방침은 그대로이므로 다시 넣지 않는다(코드는 GitHub 몫). **ASCII 아키텍처 박스(`.ascii-box`)는 표시**한다.
 
-**페이지를 추가하거나 지울 때 함께 손볼 것**: `.page-num` 값 전체, `.page` 안에 들어갈 분량(넘치면 잘림. [검증 방법](#pdf-내보내기) 참고), 그리고 원천인 `content/`의 md.
+**페이지를 추가하거나 지울 때 함께 손볼 것**: `.page-num` 값 전체, `.page` 안에 들어갈 분량(넘치면 잘림. [검증 방법](#pdf-내보내기) 참고), 그리고 원천인 `content/v1/`의 Markdown.
 
 ## 편집 규칙
 
 - 콘텐츠는 **한국어**다. 문구를 추가하거나 수정할 때 기존 어조와 용어를 맞춘다.
-- `index.html`은 **자기완결형**으로 유지한다(빌드 단계 없음, CDN 링크 외 로컬 외부 자산 없음). `file://`로 열거나 아무 정적 호스트에 올려도 동작해야 한다.
+- `index-v1.html`은 **자기완결형**으로 유지한다(빌드 단계 없음, CDN 링크 외 로컬 외부 자산 없음). `file://`로 열거나 아무 정적 호스트에 올려도 동작해야 한다.
 - `PORTFOLIO.md`의 `[YOUR_ID]`, `[YOUR_DOMAIN]` 플레이스홀더 값은 그대로 보존한다.
 - 기술 스택 아이콘(`.tech-logo`의 `src`)은 `https://cdn.simpleicons.org/${slug}` 형태로 쓴다. slug를 모르면 `https://svglogos.dev/#search=${tech_name}`에서 찾는다.
 
@@ -63,13 +63,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 미리보기
 
-`index.html`을 브라우저에서 직접 열거나, 폴더를 정적으로 서빙한다(예: `python -m http.server` 실행 후 해당 파일 접속). 설치나 빌드는 필요 없다.
+`index-v1.html`을 브라우저에서 직접 열거나, 폴더를 정적으로 서빙한다(예: `python -m http.server` 실행 후 해당 파일 접속). 설치나 빌드는 필요 없다.
 
 화면은 회색 배경 위에 페이지가 카드로 쌓인 PDF 뷰어 형태다. 하단 오버레이(`.deck-nav`)의 버튼이나 키보드(`↑`/`↓`, `←`/`→`, PageUp/PageDown)로 페이지를 넘긴다. 좁은 창에서는 스크립트가 덱 전체를 자동 축소한다. 넘침을 눈으로 잡으려면 `<body>`에 `debug` 클래스를 붙인다.
 
 ## PDF 내보내기
 
-제출용 PDF는 [포트폴리오 편집 원칙](#최상위-원칙-모든-판단의-기준)을 따른다. `index.html`은 `@media print` 블록(`</style>` 바로 앞)으로 PDF를 만든다.
+제출용 PDF는 [포트폴리오 편집 원칙](#최상위-원칙-모든-판단의-기준)을 따른다. `index-v1.html`은 `@media print` 블록(`</style>` 바로 앞)으로 PDF를 만든다.
 
 **대원칙: 이 사이트는 덱(deck)이다. `.page` 하나가 PDF 한 장이고, 화면에서도 그 페이지를 그대로 본다.**
 페이지 나눔을 브라우저에 맡기지 않고 저자가 직접 `.page`로 자른다. 그래서 화면과 PDF가 구조적으로 같고, print 블록은 색이나 여백을 재정의할 일이 없다. **print 블록에 레이아웃, 여백, 색을 손대는 규칙(2단, 여백 압축, 폰트 축소, 팔레트 재정의 등)을 추가하지 말 것.** 그런 게 필요하면 화면(base CSS)을 고치는 게 맞다.
@@ -105,7 +105,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 변환 명령(설치된 Chrome 사용, 빌드 불필요):
 
 ```
-chrome --headless=new --no-pdf-header-footer --print-to-pdf="portfolio.pdf" "http://localhost:8000/index.html"
+chrome --headless=new --no-pdf-header-footer --print-to-pdf="portfolio.pdf" "http://localhost:8000/index-v1.html"
 ```
 
-또는 브라우저에서 `index.html`을 열고 `Ctrl+P` → "PDF로 저장"(방향: 가로).
+또는 브라우저에서 `index-v1.html`을 열고 `Ctrl+P` → "PDF로 저장"(방향: 가로).
