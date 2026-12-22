@@ -4,7 +4,7 @@
 - 작성 근거: [출처와 확인 범위](../../doc/portfolio-v3-evidence.md)
 - 미리보기: [index-v3.html](../../index-v3.html)
 - 제출 형식: 이력서 뒤에 경력기술서를 배치한 A4 세로 PDF 한 파일
-- 초안 분량: 이력서 1쪽, 경력기술서 4쪽
+- 분량: 이력서 2쪽, 경력기술서 4쪽
 
 ### 이력서
 
@@ -24,11 +24,12 @@
 
 | 쪽 | 내용 |
 |---|---|
-| 1 | 이력서 |
-| 2 | Tag2Now |
-| 3 | 김포공항 LiDAR, Secuwatcher |
-| 4 | FireWatcher CCTV 장애 대응 및 영상 분석 데이터 연계 |
-| 5 | Hemp, REC 구매 시스템 |
+| 1 | 이력서, 기본정보와 자기소개, 회사 경력 요약, 김포공항 LiDAR, Secuwatcher |
+| 2 | 이력서, 회사 경력 계속, FireWatcher, Hemp, REC 구매 시스템, 자격증 |
+| 3 | Tag2Now |
+| 4 | 김포공항 LiDAR, Secuwatcher |
+| 5 | FireWatcher CCTV 장애 대응 및 영상 분석 데이터 연계 |
+| 6 | Hemp, REC 구매 시스템 |
 
 ### 편집 기준
 

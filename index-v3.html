@@ -55,32 +55,69 @@
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
       gap: 4mm;
-      border-bottom: 2px solid var(--accent);
-      padding: 1mm 0 4mm;
     }
 
-    .profile-photo { display: block; width: 28mm; height: auto; }
+    .profile-photo { display: block; width: 26mm; height: auto; border: 1px solid var(--rule); border-radius: 3mm; }
 
-    .section-label, .project-name {
+    .job-title, .project-name {
       color: var(--accent);
       font-weight: 700;
     }
 
-    .profile h1 { margin-top: 2mm; font-size: 34pt; letter-spacing: -.06em; }
-    .job-title { font-size: 13pt; }
-    address { display: flex; flex-wrap: wrap; gap: 2mm 6mm; margin-top: 4mm; font-style: normal; }
-    .resume-section { margin-top: 4mm; }
-    .resume-section h2 { color: var(--accent); font-size: 15pt; margin-bottom: 2mm; }
-    .company-heading { display: flex; flex-wrap: wrap; column-gap: 6mm; align-items: baseline; }
-    .company-heading h3 { font-size: 12pt; }
-    .role { margin-block: 1mm 2mm; color: var(--muted); }
-    .company-projects { display: grid; gap: 2mm; margin-top: 3mm; }
-    .company-project-heading { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 3mm; }
-    .company-project h4 { margin: 0; font-size: 10.5pt; line-height: 1.4; }
-    .company-project ul { margin: 0; padding-inline-start: 5mm; line-height: 1.5; }
+    .identity { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 4mm; }
+    .profile h1 { font-size: 32pt; letter-spacing: -.05em; }
+    .job-title { font-size: 13pt; letter-spacing: -.03em; }
+    address { display: flex; flex-wrap: wrap; gap: 1mm 6mm; margin-top: 3mm; font-style: normal; }
+    address a { display: flex; align-items: center; gap: 1.6mm; font-size: 10pt; text-decoration: none; }
+    address a:hover { text-decoration: underline; }
+    address svg { width: 1.2em; height: 1.2em; flex: none; }
+    .resume { font-size: 11.5pt; line-height: 1.8; }
+    .resume-section:not(:first-child) { margin-top: 13mm; }
+    .resume-section h2 { color: var(--accent); font-size: 16pt; margin-bottom: 5mm; }
+    .resume-section:not(.resume-intro) h2 {
+      display: flex;
+      align-items: center;
+      gap: 4mm;
+    }
+    .resume-section:not(.resume-intro) h2::after {
+      content: "";
+      flex: 1;
+      border-top: 1px solid var(--rule);
+    }
+    .resume-section.resume-intro { margin-top: 7mm; }
+    .resume-intro {
+      background: #f1f6f7;
+      border-left: 3px solid var(--accent);
+      padding: 5mm 6mm;
+      print-color-adjust: exact;
+    }
+    .resume-intro h2 { font-size: 12pt; margin-bottom: 2mm; }
+    .resume-intro p + p { margin-top: 2mm; }
+    .resume-intro strong { color: var(--accent); }
+    .company-heading, .company-project-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      column-gap: 3mm;
+    }
+    .company-heading h3 { font-size: 14pt; }
+    .role { margin-block: 1.5mm 3mm; color: var(--muted); }
+    .company-projects { margin-top: 10mm; padding-left: 5mm; }
+    .company-project + .company-project {
+      border-top: 1px solid var(--rule);
+      margin-top: 7mm;
+      padding-top: 7mm;
+    }
+    .company-project h4 { margin: 0; color: var(--accent); font-size: 12.5pt; line-height: 1.4; }
+    .company-project ul { margin: 3mm 0 0; padding-inline-start: 5mm; }
+    .company-project li + li { margin-top: 2mm; }
+    .resume .date, .resume .meta { font-size: 10pt; }
+    .credentials { font-size: 10.5pt; }
+    .company-project li::marker { color: var(--accent); }
     .company-project li { word-break: keep-all; overflow-wrap: break-word; }
     .credentials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6mm; list-style: none; margin: 0; padding: 0; }
-    .credentials li { display: flex; justify-content: space-between; gap: 3mm; padding: 1.2mm 0; border-bottom: 1px solid var(--rule); }
+    .credentials li { display: flex; justify-content: space-between; gap: 3mm; padding: 3mm 0; border-bottom: 1px solid var(--rule); }
     .resume .page-number { margin-top: 4mm; }
     .date, .meta { color: var(--muted); font-size: 9pt; font-variant-numeric: tabular-nums; }
 
@@ -120,7 +157,10 @@
       .document { gap: 12px; padding: 0; }
       .sheet { min-height: 0; padding: 24px 20px 18px; }
       .profile-photo { width: 20mm; }
-      .profile address a { overflow-wrap: anywhere; }
+      .profile h1 { font-size: 24pt; }
+      .job-title { font-size: 11pt; }
+      .profile address a { font-size: 9pt; overflow-wrap: anywhere; min-width: 0; }
+      .company-projects { padding-left: 0; }
       .credentials { grid-template-columns: 1fr; }
       .split .sheet-content { display: block; }
       .split .case + .case { margin-top: 24px; }
@@ -150,19 +190,32 @@
       <div class="sheet-content">
         <header class="profile">
           <div>
-            <p class="section-label">이력서</p>
-            <h1>이세진</h1>
-            <p class="job-title">백엔드 개발자</p>
+            <div class="identity">
+              <h1>이세진</h1>
+              <p class="job-title">백엔드 개발자</p>
+            </div>
             <address>
-              <a href="mailto:blackfeather227@gmail.com">blackfeather227@gmail.com</a>
-              <a href="https://github.com/ass3027">github.com/ass3027</a>
+              <a href="mailto:blackfeather227@gmail.com">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
+                  <path d="M3 6l9 7 9-7"/>
+                </svg>
+                blackfeather227@gmail.com
+              </a>
+              <a href="https://github.com/ass3027">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 1a11 11 0 0 0-3.5 21.43c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.69.08-.68.08-.68 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .92-.3 3.03 1.13a10.5 10.5 0 0 1 5.51 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.51.22 2.63.11 2.91.7.77 1.13 1.75 1.13 2.95 0 4.23-2.57 5.15-5.02 5.43.4.34.75 1.01.75 2.04v3.02c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/>
+                </svg>
+                github.com/ass3027
+              </a>
             </address>
           </div>
           <img class="profile-photo" src="assets/profile-photo.jpg" width="1152" height="1440" alt="이세진 프로필 사진">
         </header>
         <section class="resume-section resume-intro">
           <h2>자기소개</h2>
-          <p>Spring Boot와 FastAPI로 백엔드를 개발합니다. 실무에서는 SQL 실행 계획을 분석해 통계 조회 성능을 개선했고, 개인 프로젝트 Tag2Now에서는 실시간 매칭 현황과 대전 전적을 제공하는 서비스를 직접 개발해 AWS에서 운영하고 있습니다.</p>
+          <p>Spring Boot와 FastAPI로 서비스를 개발하는 백엔드 개발자입니다.</p>
+          <p>실무에서는 SQL 실행 계획 분석과 사전집계를 통해 통계 화면 표시 시간을 <strong>40초대에서 약 1.5초로 단축</strong>했습니다. 개인 프로젝트 Tag2Now에서는 실시간 매칭 현황과 대전 전적을 제공하는 서비스를 직접 개발하고 AWS에서 운영하고 있습니다.</p>
         </section>
         <section class="resume-section">
           <h2>회사 경력</h2>
@@ -175,7 +228,7 @@
           <div class="company-projects">
             <div class="company-project">
               <div class="company-project-heading">
-                <h4>김포공항 LiDAR</h4>
+                <h4>김포공항 LiDAR 실시간 여객 흐름 대기시간 예측</h4>
                 <span class="date">2025.08 ~ 2026.03</span>
               </div>
               <ul>
@@ -185,7 +238,7 @@
             </div>
             <div class="company-project">
               <div class="company-project-heading">
-                <h4>Secuwatcher</h4>
+                <h4>Secuwatcher 영상 반출 솔루션</h4>
                 <span class="date">2026.04 ~ 2026.09</span>
               </div>
               <ul>
@@ -193,9 +246,24 @@
                 <li>지자체 6곳의 내부망 서버 직접 구축</li>
               </ul>
             </div>
+          </div>
+        </section>
+      </div>
+      <footer class="page-number" aria-label="1쪽">1</footer>
+    </section>
+
+    <section class="sheet resume">
+      <div class="sheet-content">
+        <section class="resume-section">
+          <h2>회사 경력 (계속)</h2>
+          <div class="company-heading">
+            <h3>주식회사 스피어에이엑스</h3>
+            <p class="meta">2022.08 ~ 재직 중</p>
+          </div>
+          <div class="company-projects">
             <div class="company-project">
               <div class="company-project-heading">
-                <h4>FireWatcher</h4>
+                <h4>FireWatcher 산불감지 시스템</h4>
                 <span class="date">2024.12 ~ 2025.08</span>
               </div>
               <ul>
@@ -205,7 +273,7 @@
             </div>
             <div class="company-project">
               <div class="company-project-heading">
-                <h4>Hemp</h4>
+                <h4>Hemp 전주기 이력관리 시스템</h4>
                 <span class="date">2024.07 ~ 2024.09</span>
               </div>
               <ul>
@@ -215,7 +283,7 @@
             </div>
             <div class="company-project">
               <div class="company-project-heading">
-                <h4>REC 구매 시스템</h4>
+                <h4>신재생에너지 공급인증서(REC) 구매 시스템</h4>
                 <span class="date">2022.08 ~ 2023.06</span>
               </div>
               <ul>
@@ -237,7 +305,7 @@
           </ul>
         </section>
       </div>
-      <footer class="page-number" aria-label="1쪽">1</footer>
+      <footer class="page-number" aria-label="2쪽">2</footer>
     </section>
 
     <section class="sheet ">
@@ -263,7 +331,7 @@
           </dl>
         </article>
       </div>
-      <footer class="page-number" aria-label="2쪽">2</footer>
+      <footer class="page-number" aria-label="3쪽">3</footer>
     </section>
 
     <section class="sheet split">
@@ -301,7 +369,7 @@
           </dl>
         </article>
       </div>
-      <footer class="page-number" aria-label="3쪽">3</footer>
+      <footer class="page-number" aria-label="4쪽">4</footer>
     </section>
 
     <section class="sheet firewatcher">
@@ -340,7 +408,7 @@
           </dl>
         </article>
       </div>
-      <footer class="page-number" aria-label="4쪽">4</footer>
+      <footer class="page-number" aria-label="5쪽">5</footer>
     </section>
 
     <section class="sheet split">
@@ -379,7 +447,7 @@
           </dl>
         </article>
       </div>
-      <footer class="page-number" aria-label="5쪽">5</footer>
+      <footer class="page-number" aria-label="6쪽">6</footer>
     </section>
   </main>
 </body>
