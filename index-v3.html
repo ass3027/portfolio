@@ -121,38 +121,66 @@
     .resume .page-number { margin-top: 4mm; }
     .date, .meta { color: var(--muted); font-size: 10pt; font-weight: 500; font-variant-numeric: tabular-nums; }
 
-    .career-heading {
-      margin-bottom: 8mm;
-      padding-bottom: 3mm;
-      border-bottom: 2px solid var(--accent);
+    .career { print-color-adjust: exact; --tint: #edf6f5; --teal: #11665f; }
+    .career .sheet-content { min-width: 0; }
+    .folio, .career footer, .project-line, .result, .tools {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 2mm;
     }
-
-    .career-heading h2 { color: var(--accent); font-size: 19pt; }
-    .project-name { margin-bottom: 1mm; font-size: 13pt; font-weight: 600; }
-    .case-title { margin-bottom: 2mm; font-size: 16pt; letter-spacing: -.035em; }
-    .service { margin-top: 1mm; font-size: 10pt; font-weight: 500; }
-
-    .details {
-      display: grid;
-      gap: 2.2mm;
-      margin-top: 4mm;
+    .folio, .career footer, .project-line { justify-content: space-between; }
+    .folio { padding-bottom: 2.5mm; border-bottom: 2px solid var(--accent); margin-bottom: 6mm; }
+    .folio h2, .folio span { color: var(--accent); font-size: 10pt; font-weight: 700; }
+    .folio span, .career footer { font-variant-numeric: tabular-nums; }
+    .career footer { margin-top: 5mm; }
+    .career footer::before { content: "이세진   /   경력기술서"; white-space: pre; margin-right: auto; }
+    .career footer::after { content: "/  6"; white-space: pre; }
+    .career h2.project-name, .project-header h2 { color: var(--ink); font-size: 17pt; letter-spacing: -.035em; }
+    .project-line a { font-size: 10pt; font-weight: 600; text-decoration: none; border-bottom: 1px solid; }
+    .case-title { font-size: 13pt; font-weight: 600; color: var(--teal); margin: 1mm 0 0; }
+    .career .meta { margin-top: 1.5mm; }
+    .career .meta i { color: var(--rule); margin: 0 1mm; font-style: normal; }
+    .tools { gap: 1.3mm; margin: 2mm 0 0; list-style: none; padding: 0; }
+    .tools li { background: #f0f3f5; color: #394e59; font-size: 9.5pt; font-weight: 550; border-radius: 1mm; padding: .4mm 2mm; }
+    .career .details { display: grid; gap: 2.6mm; margin: 4mm 0 0; line-height: 1.55; }
+    .details > div { display: grid; grid-template-columns: 20mm minmax(0,1fr); gap: 2mm; align-items: baseline; }
+    .details dt { font-size: 10pt; color: var(--accent); }
+    .details dd, .result, .extra { word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
+    .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+    .steps li { position: relative; padding-left: 7mm; counter-increment: step; }
+    .steps li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: .6mm; color: var(--teal); font-size: 9pt; font-weight: 700; }
+    .steps li + li { margin-top: 1.4mm; }
+    .steps b { font-weight: 650; margin-right: 2mm; }
+    .result { margin-top: 4mm; padding: 3mm 4mm; border-left: 3px solid var(--teal); background: var(--tint); gap: 2mm 5mm; line-height: 1.5; }
+    .result b { color: var(--teal); font-size: 10pt; display: block; }
+    .result strong { color: var(--accent); display: block; font-size: 17pt; letter-spacing: -.035em; }
+    .result p { flex: 1 1 65mm; font-size: 11pt; }
+    .result .note { font-size: 12pt; }
+    .case + .case { border-top: 1px solid var(--rule); padding-top: 6mm; margin-top: 6mm; }
+    .policy { margin-top: 3mm; }
+    .policy b { display: inline-block; width: 22mm; color: var(--accent); font-size: 10pt; }
+    .extra { margin-top: 5mm; line-height: 1.55; }
+    .extra h3 { font-size: 12pt; margin-bottom: 1.5mm; }
+    .career .steps b { color: var(--accent); }
+    .career .result { padding-block: 4mm; }
+    .career .steps li + li { margin-top: 2mm; }
+    .career .details { margin-top: 5mm; }
+    .solo .steps b { display: block; color: var(--accent); }
+    .solo .steps li + li { margin-top: 3mm; }
+    .solo .details, .firewatcher .details { gap: 5mm; line-height: 1.7; margin-top: 6mm; }
+    .solo .result, .solo .extra, .firewatcher .result { margin-top: 7mm; }
+    .pair:last-child .details { gap: 4mm; line-height: 1.65; }
+    .pair:last-child .case + .case { padding-top: 9mm; margin-top: 9mm; }
+    .firewatcher .case-title { font-size: 14pt; color: var(--ink); }
+    .firewatcher .case-title::before { content: attr(data-index); color: var(--teal); margin-right: 3mm; }
+    .firewatcher .case { margin-top: 9mm; }
+    .firewatcher .steps li + li { margin-top: 3mm; }
+    @media screen and (max-width: 640px) {
+      .career .details > div { display: block; }
+      .career dt { margin-bottom: 1mm; }
+      .career .details { gap: 4mm; }
+      .career .case-title { font-size: 13pt; }
+      .career h2.project-name, .project-header h2 { font-size: 15pt; }
+      .result strong { font-size: 15pt; }
     }
-
-    .details > div {
-      display: grid;
-      grid-template-columns: 19mm minmax(0, 1fr);
-      align-items: baseline;
-      gap: 3mm;
-    }
-
-    .details dt { color: var(--accent); font-size: 9.5pt; font-weight: 700; }
-    .details dd p + p { margin-top: 2mm; }
-    .split .sheet-content { display: grid; grid-template-rows: repeat(2, minmax(max-content, 1fr)); }
-    .split .case + .case { border-top: 1px solid var(--rule); padding-top: 6mm; }
-    .project-header { margin-bottom: 6mm; padding-bottom: 3mm; border-bottom: 2px solid var(--accent); }
-    .project-header h2 { margin-bottom: 2mm; color: var(--accent); font-size: 18pt; }
-    .firewatcher .case + .case { margin-top: 7mm; padding-top: 5mm; border-top: 1px solid var(--rule); }
-
     @media screen and (max-width: 640px) {
       .document { gap: 12px; padding: 0; }
       .sheet { min-height: 0; padding: 24px 20px 18px; }
@@ -412,147 +440,176 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <footer class="page-number" aria-label="2쪽">2</footer>
     </section>
 
-    <section class="sheet ">
+    <section class="sheet career solo">
       <div class="sheet-content">
-        <header class="career-heading"><h2>경력기술서</h2></header>
-        <article class="case">
-          <p class="project-name">Tag2Now 실시간 매칭 및 대전 전적 서비스</p>
+        <div class="folio"><h2>경력기술서</h2><span>개인 프로젝트</span></div>
+
+      <article class="case">
+        <header class="summary">
+          <div class="project-line"><h2 class="project-name">Tag2Now 실시간 매칭 및 대전 전적 서비스</h2><a href="https://match.tag2now.click/">서비스 바로가기 ↗</a></div>
           <h3 class="case-title">실시간 매칭 현황과 대전별 전적 제공</h3>
-          <p class="meta">구분 개인 프로젝트 / 역할 1인 풀스택 개발 및 운영 / 핵심 기술 Python, FastAPI, PostgreSQL, Docker, AWS</p>
-          <p class="service"><a href="https://match.tag2now.click/">https://match.tag2now.click/</a></p>
-          <dl class="details">
-            <div><dt>문제</dt><dd><p>철권 태그2 플레이어는 게임을 실행하기 전에 접속 중인 대전 상대를 찾기 어려웠고, 게임 밖에서는 상대와 결과를 대전별로 확인하기 어려웠습니다. RPCN에서 현재 방은 조회할 수 있었지만 대전 결과는 바로 조회할 수 없었습니다. 게임 세이브의 누적 승패에도 상대 정보가 없었습니다.</p></dd></div>
-            <div><dt>과제</dt><dd><p>게임을 켜기 전에 대전 상대를 찾고, 플레이한 뒤에는 상대와 결과를 확인할 수 있도록 실시간 조회와 전적 복원을 구현했습니다.</p></dd></div>
-            <div>
-              <dt>행동</dt>
-              <dd>
-                <p>공식 SDK와 게임별 호출 명세가 부족해 Rust 서버 구현을 읽고, TLS 연결과 로그인, 바이너리 조회를 처리하는 Python 클라이언트를 구현했습니다. 수집한 방과 참가자 기록을 게임 세이브의 누적 승패 변화와 결합해 대전 상대와 결과를 복원했습니다.</p>
-                <p>처리 중단에 대비해 플레이어 상태 갱신과 이벤트 적재를 같은 트랜잭션에 묶고, 기존 PostgreSQL의 이벤트 테이블을 작업 큐로 사용했습니다. <code>FOR UPDATE SKIP LOCKED</code>로 같은 이벤트의 중복 획득을 막고, 같은 방의 이벤트 결합은 방 단위 advisory lock으로 직렬화했습니다. 실패 이벤트는 재시도하고 전적 저장과 완료 표시는 함께 커밋했습니다.</p>
-              </dd>
-            </div>
-            <div><dt>결과</dt><dd><p>실시간 방과 접속자, 상대별 대전 전적을 공개 서비스로 제공합니다. 실제 RPCN 연동으로 방과 랭킹 조회를 검증했습니다. 로컬 리플레이에서 save-admin 중단과 백엔드 재시작을 재현해 전적이 누락되거나 중복되지 않고 복원되는 것을 확인했습니다.</p></dd></div>
-            <div><dt>운영 구성 변경</dt><dd><p>ECS Fargate에서 운영한 뒤 CloudWatch CPU 사용률과 AWS 청구 내역을 확인했습니다. 서비스 규모에 맞춰 Lightsail 단일 서버와 Docker Compose로 전환하고 단일 서버의 장애 범위를 수용했습니다. GitHub Actions에서 이미지 빌드와 ECR 등록을 유지하고 배포 단계에서 Compose 서비스를 갱신하도록 바꿨습니다.</p></dd></div>
-          </dl>
-        </article>
+          <p class="meta">구분 개인 프로젝트 <i>/</i> 역할 1인 풀스택 개발 및 운영</p>
+          <ul class="tools" aria-label="핵심 기술"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Docker</li><li>AWS</li></ul>
+        </header>
+        <dl class="details">
+          <div><dt>문제 상황</dt><dd>철권 태그2 플레이어는 게임 실행 전에 대전 상대를 찾거나 게임 밖에서 개별 전적을 확인하기 어려웠습니다. RPCN에서는 현재 방을 조회할 수 있었지만 대전 결과는 바로 확인할 수 없었습니다. 게임 세이브의 누적 승패에도 상대 정보가 없었습니다.</dd></div>
+          <div><dt>해결 목표</dt><dd>접속 중인 플레이어를 실시간으로 보여주고 대전별 상대와 승패를 복원하는 것이 목표였습니다.</dd></div>
+          <div><dt>해결 과정</dt><dd>
+              <ol class="steps">
+                <li><b>RPCN 프로토콜 분석과 클라이언트 구현</b>공식 SDK와 게임별 호출 명세가 부족해 Rust 서버 구현을 분석했습니다. TLS 연결, 로그인, 바이너리 조회를 처리하는 Python 클라이언트를 구현했습니다.</li>
+                <li><b>대전 상대와 결과 복원</b>수집한 방과 참가자 기록을 게임 세이브의 누적 승패 변화와 결합해 대전 상대와 결과를 복원했습니다.</li>
+                <li><b>이벤트 재처리와 중복 방지</b>플레이어 상태 갱신과 이벤트 적재를 한 트랜잭션에 묶고 PostgreSQL 이벤트 테이블을 작업 큐로 사용했습니다. <code>FOR UPDATE SKIP LOCKED</code>로 중복 획득을 막고 방 단위 advisory lock으로 이벤트 결합을 직렬화했습니다. 실패한 이벤트는 재시도하고 전적 저장과 완료 표시는 함께 커밋했습니다.</li>
+              </ol>
+          </dd></div>
+        </dl>
+        <div class="result"><div><b>서비스 운영과 검증</b><strong class="note">실시간 방 조회와 전적 복원</strong></div><p>실시간 방과 접속자, 상대별 전적을 공개했습니다. 실제 RPCN 연동으로 방과 랭킹 조회를 검증했습니다. 로컬 리플레이에서 save-admin 중단과 백엔드 재시작을 재현해 전적이 누락이나 중복 없이 복원되는 것을 확인했습니다.</p></div>
+        <section class="extra"><h3>운영 환경 개선</h3><p>ECS Fargate 운영 중 CloudWatch CPU 사용률과 AWS 청구 내역을 확인했습니다. 서비스 규모에 맞춰 Lightsail 단일 서버와 Docker Compose로 전환하고 단일 서버의 장애 범위를 수용했습니다. GitHub Actions의 이미지 빌드와 ECR 등록은 유지하고 배포 시 Compose 서비스를 갱신하도록 변경했습니다.</p></section>
+      </article>
       </div>
       <footer class="page-number" aria-label="3쪽">3</footer>
     </section>
 
-    <section class="sheet split">
+    <section class="sheet career pair">
       <div class="sheet-content">
-        <article class="case">
-          <p class="project-name">김포공항 LiDAR 실시간 여객 흐름 대기시간 예측</p>
-          <h2 class="case-title">통계 화면 표시 시간 40초에서 1.5초로 단축</h2>
-          <p class="meta">기간 2025.08 ~ 2026.03 / 역할 풀스택 개발 / 핵심 기술 Spring Boot, MariaDB</p>
-          <dl class="details">
-            <div><dt>문제</dt><dd><p>월별 통계 자료를 제출하거나 대기시간과 혼잡도의 월별 추이를 확인할 때마다 조회 결과를 오래 기다려야 했습니다. 화면은 약 2,000만 건의 데이터를 다뤘고 월간과 연간 통계는 요청마다 계산했습니다.</p></dd></div>
-            <div><dt>과제</dt><dd><p>월별 보고와 추이 확인에 쓰이는 통계 화면의 표시 시간을 줄이는 것이 목표였습니다.</p></dd></div>
-            <div>
-              <dt>행동</dt>
-              <dd>
-                <p>차트 조회와 엑셀 출력 API를 분리해 중복 쿼리를 제거했습니다. EXPLAIN으로 실행 계획을 확인해 날짜 조건과 복합 인덱스 순서를 조정했습니다. 쿼리를 개선한 뒤에도 월간과 연간 통계의 반복 계산 비용이 남아 사전집계 테이블을 도입했습니다.</p>
-              </dd>
-            </div>
-            <div><dt>결과</dt><dd><p>통계 화면 표시 시간을 40초에서 1.5초로 줄였습니다.</p></dd></div>
-          </dl>
-        </article>
-        <article class="case">
-          <p class="project-name">Secuwatcher 영상 반출 솔루션</p>
-          <h2 class="case-title">최초 설치 시간 4시간에서 1시간으로 단축</h2>
-          <p class="meta">기간 2026.04 ~ 2026.09 / 역할 PL, 풀스택 개발, 주임 / 핵심 기술 Spring Boot, Docker Compose</p>
-          <dl class="details">
-            <div><dt>문제</dt><dd><p>설치할 때마다 서버별 IP와 경로를 소스에서 수정해야 했고, 서비스마다 실행 방식이 달라 개발자가 현장에 가서 지원해야 했습니다.</p></dd></div>
-            <div><dt>과제</dt><dd><p>PL로 일정을 조율하면서 개발자 현장 방문 없이도 설치할 수 있도록 배포 구조와 설치 절차를 설계했습니다.</p></dd></div>
-            <div>
-              <dt>행동</dt>
-              <dd>
-                <p>서버별 설정을 프로파일과 환경변수로 분리하고 서비스를 Docker 이미지로 구성했습니다. Docker Compose로 설치와 실행 절차를 통일하고, 개발 서버의 이미지 빌드와 배포를 CI/CD로 자동화했습니다.</p>
-              </dd>
-            </div>
-            <div><dt>결과</dt><dd><p>최초 설치 시간을 4시간에서 1시간으로 줄였습니다. 기술영업 담당자가 개발자 현장 방문 없이 설치하게 됐고, 직접 구축한 지자체 내부망 서버에도 같은 절차를 적용했습니다.</p></dd></div>
-          </dl>
-        </article>
+        <div class="folio"><h2>경력기술서</h2><span>회사 프로젝트</span></div>
+
+      <article class="case">
+        <header class="summary">
+          <div class="project-line"><h2 class="project-name">김포공항 LiDAR 실시간 여객 흐름 대기시간 예측</h2></div>
+          <h3 class="case-title">통계 화면 표시 시간 40초에서 1.5초로 단축</h3>
+          <p class="meta">기간 2025.08 ~ 2026.03 <i>/</i> 역할 풀스택 개발</p>
+          <ul class="tools" aria-label="핵심 기술"><li>Spring Boot</li><li>MariaDB</li></ul>
+        </header>
+        <dl class="details">
+          <div><dt>문제 상황</dt><dd>월별 보고와 혼잡도 추이 확인에 쓰는 통계 화면은 약 2,000만 건을 다뤘습니다. 요청마다 월간/연간 통계를 계산해 사용자가 결과를 오래 기다렸습니다.</dd></div>
+          <div><dt>해결 목표</dt><dd>월별 보고와 추이 확인에 필요한 통계 화면의 표시 시간 단축</dd></div>
+          <div><dt>해결 과정</dt><dd>
+              <ol class="steps">
+                <li><b>API 분리</b>차트 조회와 엑셀 출력 API를 분리해 중복 쿼리 제거</li>
+                <li><b>쿼리 최적화</b>EXPLAIN 분석을 바탕으로 날짜 조건과 복합 인덱스 순서 조정</li>
+                <li><b>사전집계</b>쿼리 개선 후에도 반복 계산 비용이 남아 월간/연간 통계에 사전집계 테이블 도입</li>
+              </ol>
+          </dd></div>
+        </dl>
+        <div class="result"><div><b>통계 화면 표시 시간</b><strong class="measure">40초 → 1.5초</strong></div><p>조회 대상 데이터 약 2,000만 건</p></div>
+
+      </article>
+      <article class="case">
+        <header class="summary">
+          <div class="project-line"><h2 class="project-name">Secuwatcher 영상 반출 솔루션</h2></div>
+          <h3 class="case-title">최초 설치 시간 4시간에서 1시간으로 단축</h3>
+          <p class="meta">기간 2026.04 ~ 2026.09 <i>/</i> 역할 PL, 풀스택 개발, 주임</p>
+          <ul class="tools" aria-label="핵심 기술"><li>Spring Boot</li><li>Docker Compose</li></ul>
+        </header>
+        <dl class="details">
+          <div><dt>문제 상황</dt><dd>설치할 때마다 서버별 IP와 경로를 소스에서 수정해야 했습니다. 서비스마다 실행 방식도 달라 개발자가 현장을 방문해야 했습니다.</dd></div>
+          <div><dt>해결 목표</dt><dd>PL로 일정을 조율하며 기술영업 담당자가 직접 설치할 수 있는 배포 절차 설계</dd></div>
+          <div><dt>해결 과정</dt><dd>
+              <ol class="steps">
+                <li><b>설정 분리</b>서버별 설정을 프로파일과 환경변수로 분리</li>
+                <li><b>설치 표준화</b>서비스별 Docker 이미지 구성 후 Docker Compose로 설치/실행 통일</li>
+                <li><b>배포 자동화</b>CI/CD로 이미지 빌드와 개발 서버 배포 자동화</li>
+              </ol>
+          </dd></div>
+        </dl>
+        <div class="result"><div><b>최초 설치 시간</b><strong class="measure">4시간 → 1시간</strong></div><p>기술영업 담당자가 개발자 방문 없이 설치할 수 있게 됐습니다. 직접 구축한 지자체 내부망 서버에도 같은 절차를 적용했습니다.</p></div>
+
+      </article>
       </div>
       <footer class="page-number" aria-label="4쪽">4</footer>
     </section>
 
-    <section class="sheet firewatcher">
+    <section class="sheet career firewatcher">
       <div class="sheet-content">
+        <div class="folio"><h2>경력기술서</h2><span>회사 프로젝트</span></div>
         <header class="project-header">
-          <h2>FireWatcher 산불감지 시스템</h2>
-          <p class="meta">기간 2024.12 ~ 2025.08 / 역할 AI 데이터 연계 및 영상 처리, 연구원</p>
-          <p class="meta">기술 Python, FastAPI, FFmpeg, DeepStream, Kafka, Avro</p>
+          <div class="project-line"><h2>FireWatcher 산불감지 시스템</h2></div>
+
+          <p class="meta">기간 2024.12 ~ 2025.08 <i>/</i> 역할 AI 데이터 연계 및 영상 처리, 연구원</p>
+          <ul class="tools" aria-label="핵심 기술"><li>Python</li><li>FastAPI</li><li>FFmpeg</li><li>DeepStream</li><li>Kafka</li><li>Avro</li></ul>
         </header>
-        <article class="case">
-          <h3 class="case-title">CCTV 장애 원인 파악 시간 하루 2시간 이상에서 20분 이내로 단축</h3>
-          <dl class="details">
-            <div><dt>문제</dt><dd><p>고객사의 CCTV 연결 끊김 문의가 반복됐고, 책임급 선배가 원인 파악에 하루 2시간 이상을 쓰고 있었습니다.</p></dd></div>
-            <div><dt>과제</dt><dd><p>반복 문의에 대응할 때 필요한 로그와 영상 상태를 빠르게 확인하고, 송출 프로세스 오류에 대응할 수 있도록 했습니다.</p></dd></div>
-            <div>
-              <dt>행동</dt>
-              <dd>
-                <p>DeepStream 오류 로그를 자동 수집하고 FastAPI 기반 영상 테스트 도구를 구축했습니다. FFmpeg 설정을 조정하고 송출 프로세스에 오류 로깅과 자동 재시작을 적용했습니다.</p>
-              </dd>
-            </div>
-            <div><dt>결과</dt><dd><p>원인 파악 시간을 하루 20분 이내로 줄였습니다. 송출 프로세스 오류가 발생하면 자동으로 재시작하도록 바꿨습니다.</p></dd></div>
-          </dl>
-        </article>
-        <article class="case">
-          <h3 class="case-title">영상 분석 데이터 전송량 절감과 Avro 스키마 관리</h3>
-          <dl class="details">
-            <div><dt>문제</dt><dd><p>영상 분석 데이터가 한정된 1Gb 네트워크 대역의 50% 이상을 사용하고 있어 추가 트래픽에 쓸 여유가 줄어들었습니다.</p></dd></div>
-            <div><dt>과제</dt><dd><p>Kafka로 보내는 분석 결과의 크기를 줄이고, 송수신에 사용하는 데이터 구조를 명시하는 것이 목표였습니다.</p></dd></div>
-            <div>
-              <dt>행동</dt>
-              <dd>
-                <p>Kafka Producer와 Consumer에 Avro 직렬화를 적용했습니다. 데이터 필드와 타입을 Avro 스키마로 정의했습니다.</p>
-              </dd>
-            </div>
-            <div><dt>결과</dt><dd><p>임시 관측 데이터 비교에서 JSON 대비 직렬화 크기가 65% 줄었습니다. 운영 전송량 절감은 이 비교를 바탕으로 예상했으며, 분석 결과의 필드와 타입을 스키마로 관리했습니다.</p></dd></div>
-          </dl>
-        </article>
+      <article class="case">
+        <h3 class="case-title" data-index="01">CCTV 장애 원인 파악 시간 하루 2시간 이상에서 20분 이내로 단축</h3>
+        <dl class="details">
+          <div><dt>문제 상황</dt><dd>고객사의 CCTV 연결 끊김 문의가 반복됐고 담당자가 원인 파악에 하루 2시간 이상을 쓰고 있었습니다.</dd></div>
+          <div><dt>해결 목표</dt><dd>장애 문의에 필요한 로그와 영상 상태를 빠르게 확인하고 송출 오류에 대응</dd></div>
+          <div><dt>해결 과정</dt><dd>
+              <ol class="steps">
+                <li><b>진단 도구 구축</b>DeepStream 오류 로그 자동 수집과 FastAPI 기반 영상 테스트 도구 구현</li>
+                <li><b>송출 복구</b>FFmpeg 설정을 조정하고 송출 프로세스에 오류 로깅과 자동 재시작 적용</li>
+              </ol>
+          </dd></div>
+        </dl>
+        <div class="result"><div><b>하루 장애 원인 파악 시간</b><strong class="measure">2시간 이상 → 20분 이내</strong></div><p>송출 프로세스에 오류가 발생하면 자동으로 재시작하도록 변경했습니다.</p></div>
+
+      </article>
+      <article class="case">
+        <h3 class="case-title" data-index="02">영상 분석 데이터 전송량 절감과 Avro 스키마 관리</h3>
+        <dl class="details">
+          <div><dt>문제 상황</dt><dd>영상 분석 데이터가 1Gb 네트워크 대역의 50% 이상을 사용해 추가 트래픽을 처리할 여유가 줄었습니다.</dd></div>
+          <div><dt>해결 목표</dt><dd>Kafka로 보내는 분석 결과의 크기를 줄이고 송수신 데이터 구조를 명확히 정의</dd></div>
+          <div><dt>해결 과정</dt><dd>
+              <ol class="steps">
+                <li><b>직렬화 변경</b>Kafka Producer와 Consumer에 Avro 직렬화 적용</li>
+                <li><b>스키마 관리</b>분석 결과의 필드와 타입을 Avro 스키마로 정의</li>
+              </ol>
+          </dd></div>
+        </dl>
+        <div class="result"><div><b>JSON 대비 직렬화 크기</b><strong class="measure">65% 절감</strong></div><p>임시 관측 데이터를 비교한 결과입니다. 운영 환경의 전송량 절감은 이 결과를 바탕으로 예상했습니다.</p></div>
+
+      </article>
       </div>
       <footer class="page-number" aria-label="5쪽">5</footer>
     </section>
 
-    <section class="sheet split">
+    <section class="sheet career pair">
       <div class="sheet-content">
-        <article class="case">
-          <p class="project-name">Hemp 전주기 이력관리 시스템</p>
-          <h2 class="case-title">건조 정책 변경 시 확인하고 수정할 위치를 한 곳으로 통합</h2>
-          <p class="meta">기간 2024.07 ~ 2024.09 / 역할 BE 개발 지원, 연구원 / 핵심 기술 Spring Boot, JPA, GitLab CI/CD</p>
-          <dl class="details">
-            <div><dt>문제</dt><dd><p>건조 상태 전이와 정책이 여러 서비스 클래스에 흩어져 있었습니다. 정책을 바꿀 때마다 관련 클래스의 동작을 각각 확인해야 했습니다.</p></dd></div>
-            <div><dt>과제</dt><dd><p>건조 정책의 확인과 수정 범위를 줄이는 것이 목표였습니다.</p></dd></div>
-            <div>
-              <dt>행동</dt>
-              <dd>
-                <p>건조 상태별 핵심 정책과 상태 전이 규칙을 도메인 모델에 모았습니다.</p>
-              </dd>
-            </div>
-            <div><dt>결과</dt><dd><p>정책을 변경할 때 확인하고 수정하는 위치를 한 곳으로 줄였습니다.</p></dd></div>
-            <div><dt>배포 과정 개선</dt><dd><p>GitLab CI 의존성 캐시를 적용하고 개발용과 운영용 Docker 이미지의 중복 빌드를 없애 빌드와 배포 시간을 18분에서 6분으로 줄였습니다.</p></dd></div>
-          </dl>
-        </article>
-        <article class="case">
-          <p class="project-name">신재생에너지 공급인증서(REC) 구매 시스템</p>
-          <h2 class="case-title">REC 거래 이관 중 지급 정보 불일치 해결</h2>
-          <p class="meta">기간 2022.08 ~ 2023.06 / 역할 풀스택 개발, 연구원</p>
-          <dl class="details">
-            <div><dt>문제</dt><dd><p>발전사의 구매 시스템을 전환하기 전에 실제 인증서와 계약정보를 기준으로 총 대금과 REC 수량을 대조해 일치시켜야 했습니다. 기존 거래 내역에는 지급 건과 관련 정보가 일치하지 않는 사례가 있었습니다.</p></dd></div>
-            <div><dt>과제</dt><dd><p>회계 전표 처리와 대금 지급의 EAI 연계를 담당했고, 이관 과정에서 검증 담당자와 불일치 건을 확인했습니다.</p></dd></div>
-            <div>
-              <dt>행동</dt>
-              <dd>
-                <p>검증 담당자와 대조 기준을 정해 기존 거래 내역에 적용했습니다. 선별한 거래는 지급 금액, 인증서, 계약 정보를 담당자와 다시 대조했습니다.</p>
-              </dd>
-            </div>
-            <div><dt>결과</dt><dd><p>대조 과정에서 찾은 불일치 건을 담당자와 확인해 해결했습니다. 구매 건의 회계 전표 처리와 대금 지급을 EAI로 연계했습니다.</p></dd></div>
-          </dl>
-        </article>
+        <div class="folio"><h2>경력기술서</h2><span>회사 프로젝트</span></div>
+
+      <article class="case">
+        <header class="summary">
+          <div class="project-line"><h2 class="project-name">Hemp 전주기 이력관리 시스템</h2></div>
+          <h3 class="case-title">건조 정책 변경 시 확인하고 수정할 위치를 한 곳으로 통합</h3>
+          <p class="meta">기간 2024.07 ~ 2024.09 <i>/</i> 역할 BE 개발 지원, 연구원</p>
+          <ul class="tools" aria-label="핵심 기술"><li>Spring Boot</li><li>JPA</li><li>GitLab CI/CD</li></ul>
+        </header>
+        <dl class="details">
+          <div><dt>문제 상황</dt><dd>건조 정책과 상태 전이 규칙이 여러 서비스 클래스에 흩어져 정책을 바꿀 때마다 각 클래스의 동작을 확인해야 했습니다.</dd></div>
+          <div><dt>해결 목표</dt><dd>건조 정책 변경 시 확인하고 수정할 코드의 범위 축소</dd></div>
+          <div><dt>해결 과정</dt><dd>
+              <ol class="steps">
+                <li><b>도메인 모델링</b>건조 상태별 핵심 정책과 상태 전이 규칙을 하나의 도메인 모델로 통합</li>
+              </ol>
+          </dd></div>
+        </dl>
+        <p class="policy"><b>성과</b>건조 정책 변경 시 확인하고 수정할 위치를 한 곳으로 줄였습니다.</p>
+        <div class="result"><div><b>GitLab CI/CD 빌드/배포 시간</b><strong class="measure">18분 → 6분</strong></div><p>GitLab CI 의존성 캐시를 적용하고 개발용과 운영용 Docker 이미지의 중복 빌드를 제거했습니다.</p></div>
+      </article>
+      <article class="case">
+        <header class="summary">
+          <div class="project-line"><h2 class="project-name">신재생에너지 공급인증서(REC) 구매 시스템</h2></div>
+          <h3 class="case-title">REC 거래 이관 중 지급 정보 불일치 해결</h3>
+          <p class="meta">기간 2022.08 ~ 2023.06 <i>/</i> 역할 풀스택 개발, 연구원</p>
+
+        </header>
+        <dl class="details">
+          <div><dt>문제 상황</dt><dd>발전사 구매 시스템 전환을 앞두고 기존 거래의 지급 내역과 인증서, 계약 정보가 일치하지 않는 사례가 있었습니다.</dd></div>
+          <div><dt>해결 목표</dt><dd>회계 전표 처리와 대금 지급을 EAI로 연계하고 이관 전 총 대금과 REC 수량 검증</dd></div>
+          <div><dt>해결 과정</dt><dd>
+              <ol class="steps">
+                <li><b>기준 수립</b>검증 담당자와 인증서 및 계약 정보에 따른 거래 대조 기준 수립</li>
+                <li><b>불일치 선별</b>기존 거래 내역에 대조 기준을 적용해 확인이 필요한 거래 선별</li>
+                <li><b>재검증</b>선별한 거래의 지급 금액, 인증서, 계약 정보를 담당자와 다시 대조</li>
+              </ol>
+          </dd></div>
+        </dl>
+        <div class="result"><div><b>거래 데이터 검증</b><strong class="note">이관 전 불일치 해결</strong></div><p>담당자와 불일치 건을 확인해 해결하고 구매 건의 회계 전표 처리와 대금 지급을 EAI로 연계했습니다.</p></div>
+
+      </article>
       </div>
       <footer class="page-number" aria-label="6쪽">6</footer>
     </section>
+
   </main>
 </body>
 </html>
