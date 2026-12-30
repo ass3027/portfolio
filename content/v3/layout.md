@@ -24,7 +24,7 @@
 
 | 쪽 | 내용 |
 |---|---|
-| 1 | 이력서, 기본정보와 자기소개, 회사 경력 요약, 김포공항 LiDAR, Secuwatcher |
+| 1 | 이력서, 기본정보와 자기소개, 핵심 역량, 회사 경력 요약, 김포공항 LiDAR, Secuwatcher |
 | 2 | 이력서, 회사 경력 계속, FireWatcher, Hemp, REC 구매 시스템, 자격증 |
 | 3 | Tag2Now |
 | 4 | 김포공항 LiDAR, Secuwatcher |
